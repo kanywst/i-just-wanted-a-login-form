@@ -15,6 +15,8 @@ interface Node {
   src?: string;
   color: string;
   snark: string;
+  /** Short text badge shown when there is no logo. */
+  glyph?: string;
 }
 
 const layer1: Node[] = [
@@ -113,8 +115,8 @@ export const NodeCard = ({
             className={`object-contain transition-all duration-200 ${compact ? "w-6 h-6" : "w-8 h-8"} ${visible ? "" : "filter grayscale opacity-50"}`}
           />
         ) : (
-          <div className={`${compact ? "w-6 h-6" : "w-8 h-8"} flex items-center justify-center font-bold text-[10px] border`} style={{ color: node.color, borderColor: node.color + "55" }} aria-hidden="true">
-            —
+          <div className={`${compact ? "min-w-6 h-6" : "min-w-8 h-8"} px-1 flex items-center justify-center font-bold text-[10px] border`} style={{ color: node.color, borderColor: node.color + "55" }} aria-hidden="true">
+            {node.glyph ?? "—"}
           </div>
         )}
         <div className={compact ? "" : "text-center"}>
