@@ -25,4 +25,10 @@ describe('share cards', () => {
     const hrefs = [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))
     expect(hrefs).toEqual(shareCards.map((c) => `s/${c.id}/`))
   })
+
+  it('survives a malformed hash on load', () => {
+    window.location.hash = '#%'
+    expect(() => render(<App />)).not.toThrow()
+    window.location.hash = ''
+  })
 })

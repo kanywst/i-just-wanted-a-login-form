@@ -16,9 +16,16 @@ function App() {
   // The page is rendered by React after load, so the browser's own jump to
   // `#<id>` (from a share link) finds nothing. Do it once the sections exist.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    let id: string;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return; // malformed hash such as `#%`
+    }
     if (!id) return;
-    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    const frame = requestAnimationFrame(() =>
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }),
+    );
     return () => cancelAnimationFrame(frame);
   }, []);
 
@@ -333,7 +340,7 @@ function App() {
           Please don't ask me about Auth.
         </p>
         <nav aria-label="Link to a part" className="mt-10 max-w-2xl px-4">
-          <p className="text-xs text-zinc-600 uppercase tracking-widest mb-3">Link to a part</p>
+          <p className="text-xs text-zinc-400 uppercase tracking-widest mb-3">Link to a part</p>
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
             {shareCards.map((c) => (
               <li key={c.id}>

@@ -61,11 +61,10 @@ export const shareCards: ShareCard[] = [
   },
   {
     id: 'ship-it',
-    title: 'Ship it',
-    punch: 'return true // Deal with it later.',
+    title: 'So you do what you have to do',
+    punch: 'So you do what you have to do.',
     sub: 'auth.go, after all of it.',
     accent: 'terminal',
-    mono: true,
   },
 ];
 
