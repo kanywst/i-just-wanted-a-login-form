@@ -23,10 +23,17 @@ function App() {
       return; // malformed hash such as `#%`
     }
     if (!id) return;
-    const frame = requestAnimationFrame(() =>
-      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }),
-    );
-    return () => cancelAnimationFrame(frame);
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    const frame = requestAnimationFrame(jump);
+    // Web fonts reflow the headings after first paint; land again once they are in.
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) jump();
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (

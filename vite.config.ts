@@ -13,7 +13,6 @@ function sharePage(c: ShareCard): string {
   const title = esc(`${c.title} | I Just Wanted a Login Form`)
   const desc = esc(c.sub)
   const page = `${SITE_URL}s/${c.id}/`
-  const target = `${SITE_URL}#${c.id}`
   const image = `${SITE_URL}og/${c.id}.png`
   return `<!DOCTYPE html>
 <html lang="en">
@@ -21,7 +20,7 @@ function sharePage(c: ShareCard): string {
     <meta charset="UTF-8" />
     <title>${title}</title>
     <meta name="description" content="${desc}" />
-    <link rel="canonical" href="${target}" />
+    <link rel="canonical" href="${page}" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="I Just Wanted a Login Form" />
     <meta property="og:title" content="${title}" />
