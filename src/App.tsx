@@ -6,6 +6,7 @@ import { Quote } from './components/Quote';
 import { StatCounter } from './components/StatCounter';
 import { Timeline } from './components/Timeline';
 import { MachineAuthSection } from './components/MachineAuth';
+import { AgentIdentitySection } from './components/AgentIdentity';
 
 function App() {
   const reduceMotion = useReducedMotion();
@@ -245,6 +246,9 @@ function App() {
       {/* Section 8: Machine Auth Diagram */}
       <MachineAuthSection />
 
+      {/* Section 8.5: AI agent identity */}
+      <AgentIdentitySection />
+
       {/* Section 9: The Count */}
       <section className="min-h-[50vh] flex flex-col items-center justify-center p-8 border-t border-zinc-900 bg-black text-center">
         <m.div
@@ -289,7 +293,7 @@ function App() {
       <Section className="border-t border-neutral-900 bg-black">
         <div className="max-w-4xl mx-auto text-center space-y-10 w-full">
           <p className="text-2xl md:text-4xl text-gray-500 font-bold uppercase tracking-widest">
-            Passwords. OAuth. SAML. RBAC. ABAC. ReBAC. A service mesh.
+            Passwords. OAuth. SAML. RBAC. ABAC. ReBAC. A service mesh. An AI agent.
           </p>
           <p className="text-xl md:text-2xl text-gray-300">And the #1 web vulnerability in the world is still:</p>
           <div className="border border-[var(--color-error)] bg-red-950/20 p-8">

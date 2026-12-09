@@ -53,6 +53,24 @@ const milestones: Milestone[] = [
     color: '#00ff00',
   },
   {
+    year: '2024',
+    title: 'Model Context Protocol',
+    note: 'Anthropic gives AI agents a standard way to call your tools. The launch post never mentions authorization.',
+    color: '#A855F7',
+  },
+  {
+    year: '2025',
+    title: 'MCP adds OAuth 2.1',
+    note: 'On a draft that is still not an RFC. The same page: "Authorization is OPTIONAL."',
+    color: '#facc15',
+  },
+  {
+    year: '2026',
+    title: 'Agent ID',
+    note: 'Microsoft Entra Agent ID goes GA. Every other IdP ships its own. Your agents now have more identities than you do.',
+    color: '#ff0000',
+  },
+  {
     year: 'today',
     title: 'You',
     note: 'You still cannot log in.',
