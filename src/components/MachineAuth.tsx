@@ -343,7 +343,7 @@ function MachineAuthDiagram() {
 export function MachineAuthSection() {
   const reduceMotion = useReducedMotion();
   return (
-    <Section className="border-t border-neutral-900 bg-neutral-950">
+    <Section id="service-mesh" className="border-t border-neutral-900 bg-neutral-950">
       <div className="max-w-4xl mx-auto w-full space-y-8">
         <m.div
           initial={reduceMotion ? { opacity: 0 } : { scale: 0.92, opacity: 0 }}

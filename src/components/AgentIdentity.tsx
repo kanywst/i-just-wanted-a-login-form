@@ -179,7 +179,7 @@ export function AgentIdentitySection() {
   const reduceMotion = useReducedMotion();
   return (
     <>
-      <Section className="border-t border-neutral-900 bg-black">
+      <Section id="agents" className="border-t border-neutral-900 bg-black">
         <div className="max-w-4xl mx-auto w-full space-y-16">
           <m.div
             initial={reduceMotion ? { opacity: 0 } : { scale: 0.92, opacity: 0 }}
@@ -229,7 +229,7 @@ export function AgentIdentitySection() {
         </div>
       </Section>
 
-      <Section className="border-t border-neutral-900 border-dashed bg-neutral-950">
+      <Section id="authorization-is-optional" className="border-t border-neutral-900 border-dashed bg-neutral-950">
         <div className="max-w-4xl mx-auto w-full text-center space-y-16">
           <div className="space-y-6">
             <h2 className="huge-text text-[var(--color-error)]">Authorization is optional.</h2>

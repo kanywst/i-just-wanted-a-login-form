@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  Renders one 1200x630 share card for public/og/<id>.png.
+  Dev server only (not a build entry). See "Share pages" in CLAUDE.md.
+  Open /i-just-wanted-a-login-form/scripts/og-card.html?id=<id> at 1200x630 and screenshot it.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og card</title>
+    <style>
+      html, body { margin: 0; width: 1200px; height: 630px; background: #000; overflow: hidden; }
+      .card { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 80px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; font-family: 'Space Mono', monospace; }
+      .brand { color: #00ff00; font-size: 30px; }
+      .punch { font-family: 'Bebas Neue', sans-serif; font-size: 150px; line-height: 0.95; letter-spacing: 0.01em; }
+      .punch.mono { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 72px; line-height: 1.15; letter-spacing: 0; }
+      .sub { color: #a1a1aa; font-size: 28px; line-height: 1.45; margin-top: 28px; max-width: 1000px; }
+      .foot { color: #52525b; font-size: 22px; display: flex; justify-content: space-between; border-top: 1px dashed #27272a; padding-top: 22px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import '@fontsource/bebas-neue/400.css'
+      import '@fontsource/space-mono/400.css'
+      import '@fontsource/space-mono/700.css'
+      import { shareCards, accentColor } from '/src/share.ts'
+
+      const id = new URLSearchParams(location.search).get('id')
+      const c = shareCards.find((x) => x.id === id)
+      const root = document.getElementById('root')
+      if (!c) {
+        root.textContent = `unknown id: ${id}`
+      } else {
+        const el = (tag, cls, text) => {
+          const n = document.createElement(tag)
+          if (cls) n.className = cls
+          if (text) n.textContent = text
+          return n
+        }
+        const card = el('div', 'card')
+        card.append(el('div', 'brand', 'I just wanted a login form.'))
+        const mid = el('div')
+        const punch = el('div', c.mono ? 'punch mono' : 'punch', c.punch)
+        punch.style.color = accentColor[c.accent]
+        mid.append(punch, el('div', 'sub', c.sub))
+        card.append(mid)
+        const foot = el('div', 'foot')
+        foot.append(el('span', '', 'kanywst.github.io/i-just-wanted-a-login-form'), el('span', '', `#${c.id}`))
+        card.append(foot)
+        root.append(card)
+        await document.fonts.ready
+        document.body.dataset.ready = '1'
+      }
+    </script>
+  </body>
+</html>
