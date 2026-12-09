@@ -57,16 +57,17 @@ const chain: Hop[] = [
 interface SpecRevision {
   version: string;
   change: string;
-  highlight?: boolean;
+  /** null = the revision has no authorization section at all. */
+  optional: boolean | null;
 }
 
 // Source: modelcontextprotocol.io/specification/<version>/changelog
 const mcpRevisions: SpecRevision[] = [
-  { version: '2024-11-05', change: 'Launch. No authorization section at all.' },
-  { version: '2025-03-26', change: 'Adds OAuth 2.1. "Authorization is OPTIONAL."', highlight: true },
-  { version: '2025-06-18', change: 'Rewritten. MCP server becomes an OAuth Resource Server (RFC 9728, RFC 8707).' },
-  { version: '2025-11-25', change: 'Client ID Metadata Documents recommended for client registration.' },
-  { version: '2026-07-28', change: 'Dynamic Client Registration deprecated. "Authorization is OPTIONAL." Still.', highlight: true },
+  { version: '2024-11-05', change: 'Launch. No authorization section at all.', optional: null },
+  { version: '2025-03-26', change: 'Adds an authorization framework based on OAuth 2.1.', optional: true },
+  { version: '2025-06-18', change: 'Rewritten. MCP server becomes an OAuth Resource Server (RFC 9728, RFC 8707).', optional: true },
+  { version: '2025-11-25', change: 'Client ID Metadata Documents recommended for client registration.', optional: true },
+  { version: '2026-07-28', change: 'Dynamic Client Registration deprecated.', optional: true },
 ];
 
 const agentIds = [
@@ -83,16 +84,18 @@ const agentIds = [
 const Arrow = () => {
   const reduceMotion = useReducedMotion();
   return (
-    <div className="flex md:flex-col items-center justify-center gap-1 py-1 md:py-0 md:px-1" aria-hidden="true">
+    <div className="flex md:flex-col items-center justify-center gap-1 py-1 md:py-0 md:px-1">
+      <span className="sr-only">hands your token to, unverified:</span>
       <m.span
+        aria-hidden="true"
         animate={reduceMotion ? undefined : { opacity: [0.3, 1, 0.3] }}
         transition={{ repeat: Infinity, duration: 1.6 }}
         className="text-[var(--color-warning)] font-bold text-sm"
       >
         ?
       </m.span>
-      <span className="text-zinc-600 text-sm leading-none md:hidden">▼</span>
-      <span className="text-zinc-600 text-sm leading-none hidden md:inline">▶</span>
+      <span className="text-zinc-600 text-sm leading-none md:hidden" aria-hidden="true">▼</span>
+      <span className="text-zinc-600 text-sm leading-none hidden md:inline" aria-hidden="true">▶</span>
     </div>
   );
 };
@@ -109,7 +112,7 @@ function DelegationChain() {
         ))}
       </div>
       <div className="text-center mt-3 text-[10px] text-zinc-600 italic">
-        hover each hop to see who it thinks it is
+        hover or tap each hop to see who it thinks it is
       </div>
     </div>
   );
@@ -124,14 +127,12 @@ function ActorToken() {
     <pre className="max-w-xl mx-auto bg-zinc-900 border border-zinc-700 font-mono text-left text-xs md:text-sm p-5 rounded-sm overflow-x-auto">
       <code>
         {dim('{')}{'\n  '}
+        {key('aud')}{': '}{str('mcp-server-github', 'text-zinc-400')}{',\n  '}
         {key('sub')}{': '}{str('you@company.com')}{',\n  '}
-        {key('act')}{': '}{dim('{')}{'\n    '}
-        {key('sub')}{': '}{str('agent-7f3a', 'text-white font-bold')}{',\n    '}
-        {key('act')}{': '}{dim('{')}{'\n      '}
-        {key('sub')}{': '}{str('subagent-02', 'text-zinc-400')}{',\n      '}
-        {key('act')}{': '}{dim('{')}{'\n        '}
-        {key('sub')}{': '}{str('mcp-server-github', 'text-zinc-500')}{'\n      '}
-        {dim('}')}{'\n    '}
+        {key('act')}{': '}{dim('{')}{'  '}<span className="text-zinc-600">{'// current actor'}</span>{'\n    '}
+        {key('sub')}{': '}{str('subagent-02', 'text-white font-bold')}{',\n    '}
+        {key('act')}{': '}{dim('{')}{'  '}<span className="text-zinc-600">{'// prior actor'}</span>{'\n      '}
+        {key('sub')}{': '}{str('agent-7f3a', 'text-zinc-500')}{'\n    '}
         {dim('}')}{'\n  '}
         {dim('}')}{'\n'}
         {dim('}')}
@@ -150,14 +151,22 @@ function SpecChurn() {
         <thead>
           <tr className="border-b border-zinc-800 text-zinc-500 uppercase text-xs tracking-widest">
             <th scope="col" className="p-3">Revision</th>
-            <th scope="col" className="p-3">Authorization</th>
+            <th scope="col" className="p-3">What changed</th>
+            <th scope="col" className="p-3 text-right whitespace-nowrap">"Authorization is…"</th>
           </tr>
         </thead>
         <tbody className="text-gray-300">
           {mcpRevisions.map((r) => (
             <tr key={r.version} className="border-b border-zinc-900 last:border-0">
               <th scope="row" className="p-3 text-white font-bold whitespace-nowrap align-top">{r.version}</th>
-              <td className={`p-3 ${r.highlight ? 'text-[var(--color-error)] font-bold' : ''}`}>{r.change}</td>
+              <td className="p-3 align-top">{r.change}</td>
+              <td className="p-3 align-top text-right whitespace-nowrap font-bold">
+                {r.optional === null ? (
+                  <span className="text-zinc-600">n/a</span>
+                ) : (
+                  <span className="text-[var(--color-error)]">OPTIONAL</span>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -210,7 +219,7 @@ export function AgentIdentitySection() {
             </p>
             <ActorToken />
             <Quote tone="error" cite="RFC 8693 §4.1, on nested act claims" className="max-w-2xl text-base md:text-lg">
-              Prior actors identified by any nested act claims are informational only and are not to be considered in
+              Prior actors identified by any nested "act" claims are informational only and are not to be considered in
               access control decisions.
             </Quote>
             <p className="text-xl text-gray-500 font-bold tracking-widest uppercase">
@@ -225,8 +234,8 @@ export function AgentIdentitySection() {
           <div className="space-y-6">
             <h2 className="huge-text text-[var(--color-error)]">Authorization is optional.</h2>
             <p className="text-xl md:text-2xl text-gray-300">
-              Not a joke. That is the <span className="text-white font-bold">Model Context Protocol</span> spec. Five
-              revisions in under two years. The sentence has survived every one since auth was added.
+              Not a joke. That is the <span className="text-white font-bold">Model Context Protocol</span> spec. Four
+              revisions since auth was added. The sentence survived every one.
             </p>
           </div>
 

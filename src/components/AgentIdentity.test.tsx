@@ -18,6 +18,13 @@ describe('AgentIdentitySection', () => {
     const table = screen.getByRole('table')
     const rows = within(table).getAllByRole('rowheader').map((r) => r.textContent)
     expect(rows).toEqual(['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25', '2026-07-28'])
+    // The joke must not rely on colour alone: every revision with auth says OPTIONAL in text.
+    expect(within(table).getAllByText('OPTIONAL')).toHaveLength(4)
+  })
+
+  it('tells assistive tech what the arrows between hops mean', () => {
+    render(<AgentIdentitySection />)
+    expect(screen.getAllByText(/hands your token to/)).toHaveLength(3)
   })
 
   it('quotes the RFC 8693 nested-actor rule', () => {

@@ -61,7 +61,7 @@ const milestones: Milestone[] = [
   {
     year: '2025',
     title: 'MCP adds OAuth 2.1',
-    note: 'On a draft that is still not an RFC. The same page: "Authorization is OPTIONAL."',
+    note: 'Built on OAuth 2.1, a draft that is still not an RFC.',
     color: '#facc15',
   },
   {
