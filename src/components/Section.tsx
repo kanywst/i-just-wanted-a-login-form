@@ -12,11 +12,14 @@ const defaultContainer = {
 interface SectionProps {
   children: ReactNode;
   className?: string;
+  /** DOM id, so `/#<id>` and the share pages can land on this section. */
+  id?: string;
 }
 
-export function Section({ children, className = '' }: SectionProps) {
+export function Section({ children, className = '', id }: SectionProps) {
   return (
-    <m.section 
+    <m.section
+      id={id}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-100px 0px" }}

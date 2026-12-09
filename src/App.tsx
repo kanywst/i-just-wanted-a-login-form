@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { m, useReducedMotion } from 'framer-motion';
 import { Section, ProgressBar } from './components/Section';
 import { CodeBlock } from './components/CodeBlock';
@@ -7,9 +8,19 @@ import { StatCounter } from './components/StatCounter';
 import { Timeline } from './components/Timeline';
 import { MachineAuthSection } from './components/MachineAuth';
 import { AgentIdentitySection } from './components/AgentIdentity';
+import { shareCards } from './share';
 
 function App() {
   const reduceMotion = useReducedMotion();
+
+  // The page is rendered by React after load, so the browser's own jump to
+  // `#<id>` (from a share link) finds nothing. Do it once the sections exist.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <>
@@ -111,7 +122,7 @@ function App() {
       </Section>
 
       {/* Section 4.5: The SSO Tax */}
-      <Section className="bg-neutral-950 border-t border-neutral-900 border-dashed">
+      <Section id="sso-tax" className="bg-neutral-950 border-t border-neutral-900 border-dashed">
         <div className="max-w-4xl mx-auto text-center space-y-10 w-full">
           <h2 className="huge-text text-[var(--color-warning)]">Then you check the invoice.</h2>
           <p className="text-xl md:text-2xl text-gray-300">
@@ -154,7 +165,7 @@ function App() {
       </Section>
 
       {/* Section 4.7: JWT footgun */}
-      <Section className="border-t border-neutral-900">
+      <Section id="jwt" className="border-t border-neutral-900">
         <div className="max-w-4xl mx-auto text-center space-y-10 w-full">
           <h2 className="huge-text text-[var(--color-error)]">At least the tokens are safe.</h2>
           <p className="text-xl md:text-2xl text-gray-300">
@@ -310,7 +321,7 @@ function App() {
       </Section>
 
       {/* Section 12: Resignation */}
-      <Section className="bg-neutral-950 border-t border-zinc-900 border-dashed">
+      <Section id="ship-it" className="bg-neutral-950 border-t border-zinc-900 border-dashed">
         <h2 className="text-3xl md:text-5xl mb-24 text-gray-500 font-bold uppercase tracking-widest text-center max-w-4xl">So you do what you have to do.</h2>
         <CodeBlock />
       </Section>
@@ -321,6 +332,18 @@ function App() {
           Made with frustration by a security developer. <br/>
           Please don't ask me about Auth.
         </p>
+        <nav aria-label="Link to a part" className="mt-10 max-w-2xl px-4">
+          <p className="text-xs text-zinc-600 uppercase tracking-widest mb-3">Link to a part</p>
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            {shareCards.map((c) => (
+              <li key={c.id}>
+                <a href={`s/${c.id}/`} className="text-zinc-400 hover:text-white border-b border-zinc-700 hover:border-white transition-colors">
+                  {c.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <a href="https://github.com/kanywst/i-just-wanted-a-login-form" className="mt-8 text-[var(--color-terminal)] hover:text-white border-b border-[var(--color-terminal)] hover:border-white transition-colors text-sm font-bold tracking-widest p-1">
           VIEW SOURCE ON GITHUB
         </a>
