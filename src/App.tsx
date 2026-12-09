@@ -25,14 +25,21 @@ function App() {
     if (!id) return;
     const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     const frame = requestAnimationFrame(jump);
-    // Web fonts reflow the headings after first paint; land again once they are in.
+    // Web fonts reflow the headings after first paint; land again once they are in,
+    // unless the reader has started scrolling by then.
     let cancelled = false;
+    const stop = () => {
+      cancelled = true;
+    };
+    const events = ['wheel', 'touchstart', 'keydown'] as const;
+    events.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
     document.fonts?.ready.then(() => {
       if (!cancelled) jump();
     });
     return () => {
-      cancelled = true;
+      stop();
       cancelAnimationFrame(frame);
+      events.forEach((e) => window.removeEventListener(e, stop));
     };
   }, []);
 
