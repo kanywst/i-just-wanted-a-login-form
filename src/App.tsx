@@ -9,6 +9,8 @@ import { Timeline } from './components/Timeline';
 import { MachineAuthSection } from './components/MachineAuth';
 import { AgentIdentitySection } from './components/AgentIdentity';
 import { shareCards } from './share';
+import { EasterEggs } from './easter/EasterEggs';
+import { openLogin } from './easter/secrets';
 
 function App() {
   const reduceMotion = useReducedMotion();
@@ -46,6 +48,7 @@ function App() {
   return (
     <>
       <ProgressBar />
+      <EasterEggs />
 
       {/* Section 1: Hero */}
       <section className="min-h-screen flex flex-col items-center justify-center p-6 relative">
@@ -329,12 +332,12 @@ function App() {
           </p>
           <p className="text-xl md:text-2xl text-gray-300">And the #1 web vulnerability in the world is still:</p>
           <div className="border border-[var(--color-error)] bg-red-950/20 p-8">
-            <div className="text-sm text-zinc-500 uppercase tracking-widest mb-3">OWASP Top 10 · A01:2021</div>
+            <div className="text-sm text-zinc-500 uppercase tracking-widest mb-3">OWASP Top 10 · A01:2025</div>
             <div className="text-4xl md:text-6xl font-black text-[var(--color-error)] uppercase leading-none">
               Broken Access Control
             </div>
             <div className="text-gray-400 mt-5 text-base md:text-lg">
-              Found in <StatCounter target={94} suffix="%" duration={1600} className="text-white font-bold font-mono" /> of tested applications.
+              Found in <StatCounter target={100} suffix="%" duration={1600} className="text-white font-bold font-mono" /> of tested applications.
             </div>
           </div>
           <p className="text-xl text-gray-500 font-bold tracking-widest uppercase">You built all of it. It's still broken.</p>
@@ -352,6 +355,17 @@ function App() {
         <p className="text-sm text-gray-500 uppercase tracking-widest leading-loose">
           Made with frustration by a security developer. <br/>
           Please don't ask me about Auth.
+        </p>
+        {/* The payoff, after the whole story: you finally get one. */}
+        <button
+          type="button"
+          onClick={openLogin}
+          className="mt-10 font-mono text-[var(--color-terminal)] hover:text-white text-sm tracking-widest"
+        >
+          $ login<span className="cursor-blink" aria-hidden="true">▊</span>
+        </button>
+        <p className="mt-4 text-xs text-zinc-400 tracking-widest hidden md:block">
+          Engineers: press <kbd className="text-zinc-400 border border-zinc-700 px-1">?</kbd>
         </p>
         <nav aria-label="Link to a part" className="mt-10 max-w-2xl px-4">
           <p className="text-xs text-zinc-400 uppercase tracking-widest mb-3">Link to a part</p>

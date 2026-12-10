@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 | I Just Wanted a Login Form</title>
+    <link rel="icon" type="image/png" href="/i-just-wanted-a-login-form/favicon.png" />
+    <style>
+      body { background: #000; color: #fff; font-family: "Space Mono", ui-monospace, monospace; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; box-sizing: border-box; }
+      main { max-width: 40rem; }
+      h1 { color: #ff0000; font-size: clamp(3rem, 12vw, 7rem); margin: 0; line-height: 1; }
+      .path { color: #facc15; word-break: break-all; }
+      p { color: #aaa; line-height: 1.6; }
+      a { color: #00ff00; }
+      ::selection { background: #00ff00; color: #000; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="code">404</h1>
+      <p><span class="path" id="path"></span></p>
+      <p id="msg">
+        Not found. Or it exists and you are not allowed to know that. Answering 404 instead of 403
+        is a real access-control pattern; GitHub does it for private repos. So we cannot tell you which.
+      </p>
+      <p><a href="/i-just-wanted-a-login-form/">Back to the story</a></p>
+    </main>
+    <script>
+      (function () {
+        document.getElementById('path').textContent = location.pathname;
+        // The base path itself says "login", so match on what comes after it.
+        var p = location.pathname.replace(/^\/i-just-wanted-a-login-form/, '');
+        // Whole path segments only, so /lessons is not "sso" and /authors is not "auth".
+        var seg = function (words) {
+          return new RegExp('(^|/)(' + words + ')(/|\\.|$)', 'i');
+        };
+        var rules = [
+          [seg('teapot|coffee|brew'), '418', "I'm a teapot (RFC 2324). Also not an identity provider. Although at this point, why not."],
+          [/(^|\/)\.env|(^|\/)(secrets?|credentials?)(\/|\.|$)|\.pem$|id_rsa/i, '403', 'Our secrets are not in a file on the web server. They are in a Slack DM, like everyone else’s.'],
+          [/wp-login|wp-admin|phpmyadmin|xmlrpc\.php/i, '410', 'This site has no WordPress. It has no login either. You and the scanner have that in common.'],
+          [seg('logout|signout|sign-out'), '200', 'You have been logged out. You were never logged in.'],
+          [seg('login|signin|sign-in|auth|oauth|oauth2|sso|saml'), '501', 'Not Implemented. That is the whole joke. Scroll the story to see why.'],
+          [/(^|\/)\.(git|svn)(\/|$)|(^|\/)(backup|dump)[^/]*$|\.sql$/i, '403', 'Nice try. The backup is called backup-final-FINAL-v2.sql and it is not here either.'],
+        ];
+        for (var i = 0; i < rules.length; i++) {
+          if (rules[i][0].test(p)) {
+            document.getElementById('code').textContent = rules[i][1];
+            document.getElementById('msg').textContent = rules[i][2];
+            document.title = rules[i][1] + ' | I Just Wanted a Login Form';
+            break;
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

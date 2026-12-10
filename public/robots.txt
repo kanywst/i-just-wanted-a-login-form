@@ -1,0 +1,31 @@
+# robots.txt for I Just Wanted a Login Form
+#
+# This file lives under a project subpath, so no crawler will ever read it.
+# Like most security controls, it is here so we can say we have one.
+
+User-agent: *
+Allow: /
+
+# There is no admin panel. There was never an admin panel.
+Disallow: /admin/
+
+# Listing secret paths in robots.txt is how attackers find them.
+# We know. That is why everything below is fake.
+Disallow: /api/v1/internal/do-not-call/
+Disallow: /backup-final-FINAL-v2.sql
+Disallow: /.env
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+# AI agents are welcome. Please present a delegated token (RFC 8693)
+# with `sub` naming the human you act for and `act` naming you.
+# You will not, because nobody does. Read llms.txt next to this file instead.
+Allow: /
+
+# A robot may not injure a human or, through inaction, allow a human
+# to implement OAuth from scratch.
+User-agent: *
+Disallow: /harming/humans/
+Disallow: /rolling-your-own-crypto/

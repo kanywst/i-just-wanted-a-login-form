@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>403 Forbidden | I Just Wanted a Login Form</title>
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <style>
+      body { background: #000; color: #fff; font-family: "Space Mono", ui-monospace, monospace; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; box-sizing: border-box; }
+      main { max-width: 40rem; }
+      h1 { color: #ff0000; font-size: clamp(3rem, 12vw, 7rem); margin: 0; line-height: 1; }
+      pre { color: #00ff00; white-space: pre-wrap; border-left: 4px solid #00ff00; padding: 1rem 1.5rem; background: #111; }
+      p { color: #aaa; line-height: 1.6; }
+      a { color: #00ff00; }
+      ::selection { background: #00ff00; color: #000; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>403</h1>
+      <p>You found the admin panel. It did not find you.</p>
+      <pre>$ curl -i /admin/
+HTTP/1.1 200 OK          &lt;- GitHub Pages can only say 200
+X-Actual-Status: 403     &lt;- this is a static file, this header is a lie too
+
+{
+  "decision": "DENY",
+  "reason": "role `admin` requires approval from role `admin`",
+  "obligations": ["think about what you just tried"]
+}</pre>
+      <p>
+        You typed a URL and expected it to work. Somewhere a real app lets you do exactly that.
+        The story gets to how often.
+      </p>
+      <p><a href="../">Back to the story</a></p>
+    </main>
+  </body>
+</html>
