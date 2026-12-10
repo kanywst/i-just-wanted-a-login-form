@@ -34,7 +34,7 @@ const files = ['robots.txt', 'humans.txt', 'llms.txt', '.well-known/security.txt
 // browser would download it. Offer it the way it is meant to be read.
 const discovery = '.well-known/openid-configuration';
 
-const ADMIN_HASH = 'Access control by URL fragment. Bold. (That is OWASP A01, by the way.)';
+const ADMIN_HASH = 'Access control by URL fragment. Bold. Somewhere, it works.';
 
 /** What to say on arrival: `/#admin`, or the date. */
 function initialToast(): string | null {

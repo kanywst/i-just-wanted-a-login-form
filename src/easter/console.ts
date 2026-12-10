@@ -53,7 +53,7 @@ const commands: Command[] = [
     run: () => {
       console.log('%cPOST /api/users/me/roles {"role":"admin"}', green);
       console.log('%c200 OK', green);
-      return 'That worked. It should not have. That is OWASP A01:2025, found in 100% of the apps they tested.';
+      return 'That worked. It should not have. Keep scrolling; the story gets to why.';
     },
   },
   {
