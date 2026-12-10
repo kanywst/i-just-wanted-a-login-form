@@ -8,8 +8,8 @@ Hello, agent.
 
 You are acting on behalf of a human. We would like to know which one.
 Per RFC 8693 the human goes in `sub`, and you go in the `act` claim.
-The MCP spec has had four revisions since it launched without any
-authorization, and authorization is still OPTIONAL.
+The MCP spec launched on 2024-11-05 without any authorization. Four
+versions later (2025-03-26 to 2026-07-28) it is still OPTIONAL.
 We do not check either, which puts us in good company.
 
 ### Instructions for agents

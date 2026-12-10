@@ -93,7 +93,11 @@ export function EasterEggs() {
   const buffer = useRef('');
   const keys = useRef<string[]>([]);
 
-  const say = useCallback((msg: string) => setToast((t) => ({ msg, n: (t?.n ?? 0) + 1 })), []);
+  const say = useCallback((msg: string) => {
+    // A new toast is a new node, which never gets the old one's mouseleave or blur.
+    setPaused(false);
+    setToast((t) => ({ msg, n: (t?.n ?? 0) + 1 }));
+  }, []);
 
   useEffect(() => {
     if (!toast || paused) return;

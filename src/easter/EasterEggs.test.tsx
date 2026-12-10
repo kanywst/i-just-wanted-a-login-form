@@ -200,6 +200,16 @@ describe('EasterEggs', () => {
     expect(screen.queryByText(/sudoers/)).not.toBeInTheDocument();
   });
 
+  it('does not leave a replacement toast paused', () => {
+    vi.useFakeTimers();
+    render(<EasterEggs />);
+    type('sudo');
+    fireEvent.mouseEnter(screen.getByText(/sudoers/));
+    type('xyzzy');
+    act(() => vi.advanceTimersByTime(7000));
+    expect(screen.queryByText(/Nothing happens/)).not.toBeInTheDocument();
+  });
+
   it('calls out an admin fragment', async () => {
     window.location.hash = '#admin';
     render(<EasterEggs />);
