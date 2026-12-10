@@ -112,12 +112,37 @@ export function EasterEggs() {
     return () => clearTimeout(t);
   }, [say]);
 
+  // The form is the payoff at the end of the story, so it stays locked until
+  // the reader has seen the footer. Whatever route they take to it.
+  const reachedEnd = useRef(false);
+  useEffect(() => {
+    const footer = document.querySelector('footer');
+    if (!footer) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) reachedEnd.current = true;
+    });
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
+
+  const tryLogin = useCallback(() => {
+    const footer = document.querySelector('footer');
+    if (footer && footer.getBoundingClientRect().top < window.innerHeight) reachedEnd.current = true;
+    if (!reachedEnd.current) {
+      say('403. Prerequisite not met: read the story first. Your login form is at the end.');
+      return;
+    }
+    // One dialog at a time.
+    setHelp(false);
+    setKonami(0);
+    setLogin(true);
+  }, [say]);
+
   // The `$ login` button in the footer and `login()` in the console.
   useEffect(() => {
-    const open = () => setLogin(true);
-    window.addEventListener(OPEN_LOGIN, open);
-    return () => window.removeEventListener(OPEN_LOGIN, open);
-  }, []);
+    window.addEventListener(OPEN_LOGIN, tryLogin);
+    return () => window.removeEventListener(OPEN_LOGIN, tryLogin);
+  }, [tryLogin]);
 
   // Konami: print the terminal one line at a time.
   useEffect(() => {
@@ -153,7 +178,7 @@ export function EasterEggs() {
       const hit = matchSecret(buffer.current);
       if (!hit) return;
       buffer.current = '';
-      if (hit.action === 'login') setLogin(true);
+      if (hit.action === 'login') tryLogin();
       if (hit.action === 'askew') root.classList.toggle('egg-askew');
       if (hit.action === 'roll' && !reduceMotion) {
         root.classList.remove('egg-roll');
@@ -177,7 +202,7 @@ export function EasterEggs() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [anyOpen, reduceMotion, say]);
+  }, [anyOpen, reduceMotion, say, tryLogin]);
 
   // Leave the tab and your session "expires".
   useEffect(() => {

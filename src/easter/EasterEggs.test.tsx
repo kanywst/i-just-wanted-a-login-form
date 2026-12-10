@@ -13,7 +13,32 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+// The login form only opens once the footer has been seen; the test
+// IntersectionObserver reports everything as in view.
+const Page = ({ children }: { children?: React.ReactNode }) => (
+  <>
+    {children}
+    <EasterEggs />
+    <footer />
+  </>
+);
+
 describe('EasterEggs', () => {
+  it('keeps the login form locked until the end of the story', () => {
+    render(<EasterEggs />);
+    act(() => openLogin());
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText(/read the story first/)).toBeInTheDocument();
+  });
+
+  it('closes the shortcut sheet before opening the login form', () => {
+    render(<Page />);
+    press(['?']);
+    act(() => openLogin());
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
+    expect(screen.getByRole('dialog', { name: 'Log in' })).toBeInTheDocument();
+  });
+
   it('shows a toast for a typed word', () => {
     render(<EasterEggs />);
     type('sudo');
@@ -62,7 +87,7 @@ describe('EasterEggs', () => {
   it('runs the login spiral all the way to an expired session', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-    render(<EasterEggs />);
+    render(<Page />);
     act(() => openLogin());
 
     await user.type(screen.getByLabelText('Username'), 'kt');
@@ -99,7 +124,7 @@ describe('EasterEggs', () => {
   });
 
   it('closes the login form on Escape even when focus is on the page', () => {
-    render(<EasterEggs />);
+    render(<Page />);
     act(() => openLogin());
     act(() => (document.activeElement as HTMLElement | null)?.blur());
     press(['Escape']);
@@ -108,10 +133,9 @@ describe('EasterEggs', () => {
 
   it('gives focus back after the shortcut sheet closes', () => {
     render(
-      <>
+      <Page>
         <a href="#x">before</a>
-        <EasterEggs />
-      </>,
+      </Page>,
     );
     const link = screen.getByText('before');
     link.focus();
@@ -124,10 +148,9 @@ describe('EasterEggs', () => {
   it('gives focus back after the login form closes', async () => {
     const user = userEvent.setup();
     render(
-      <>
+      <Page>
         <a href="#x">before</a>
-        <EasterEggs />
-      </>,
+      </Page>,
     );
     const link = screen.getByText('before');
     link.focus();
@@ -140,10 +163,9 @@ describe('EasterEggs', () => {
   it('keeps Tab inside the login form', async () => {
     const user = userEvent.setup();
     render(
-      <>
+      <Page>
         <a href="#x">behind</a>
-        <EasterEggs />
-      </>,
+      </Page>,
     );
     act(() => openLogin());
     const dialog = screen.getByRole('dialog');

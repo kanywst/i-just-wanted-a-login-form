@@ -12,7 +12,6 @@ const banner = String.raw`
   |                  [ Log in ]    |
   +--------------------------------+
    ^ this is all you wanted.
-     you got 14 identity providers.
 `;
 
 type Command = { name: string; does: string; run: () => unknown };
