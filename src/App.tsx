@@ -333,12 +333,12 @@ function App() {
           </p>
           <p className="text-xl md:text-2xl text-gray-300">And the #1 web vulnerability in the world is still:</p>
           <div className="border border-[var(--color-error)] bg-red-950/20 p-8">
-            <div className="text-sm text-zinc-500 uppercase tracking-widest mb-3">OWASP Top 10 · A01:2021</div>
+            <div className="text-sm text-zinc-500 uppercase tracking-widest mb-3">OWASP Top 10 · A01:2025</div>
             <div className="text-4xl md:text-6xl font-black text-[var(--color-error)] uppercase leading-none">
               Broken Access Control
             </div>
             <div className="text-gray-400 mt-5 text-base md:text-lg">
-              The most occurrences of any category in OWASP's data: over <StatCounter target={318} suffix="k" duration={1600} className="text-white font-bold font-mono" />.
+              Found in <StatCounter target={100} suffix="%" duration={1600} className="text-white font-bold font-mono" /> of tested applications.
             </div>
           </div>
           <p className="text-xl text-gray-500 font-bold tracking-widest uppercase">You built all of it. It's still broken.</p>
