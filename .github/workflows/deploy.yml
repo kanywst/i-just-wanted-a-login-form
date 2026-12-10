@@ -37,6 +37,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: './dist'
+          # dist/.well-known/ (security.txt, openid-configuration) is a dot-directory.
+          include-hidden-files: true
 
   deploy:
     environment:
