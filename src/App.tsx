@@ -357,7 +357,7 @@ function App() {
           Made with frustration by a security developer. <br/>
           Please don't ask me about Auth.
         </p>
-        <p className="mt-4 text-xs text-zinc-600 tracking-widest">
+        <p className="mt-4 text-xs text-zinc-400 tracking-widest hidden md:block">
           Engineers: press <kbd className="text-zinc-400 border border-zinc-700 px-1">?</kbd>
         </p>
         <nav aria-label="Link to a part" className="mt-10 max-w-2xl px-4">

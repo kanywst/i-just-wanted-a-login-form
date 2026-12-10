@@ -163,10 +163,11 @@ describe('EasterEggs', () => {
     expect(screen.getByText(/sudoers/)).toBeInTheDocument();
   });
 
-  it('calls out an admin fragment', () => {
+  it('calls out an admin fragment', async () => {
     window.location.hash = '#admin';
     render(<EasterEggs />);
-    expect(screen.getByText(/Access control by URL fragment/)).toBeInTheDocument();
+    // findBy* waits for the toast, which is shown a tick after mount.
+    await screen.findByText(/Access control by URL fragment/);
   });
 
   it('reacts to going offline', () => {

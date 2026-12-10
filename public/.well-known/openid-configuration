@@ -4,7 +4,7 @@
   "token_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/404",
   "userinfo_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/humans.txt",
   "jwks_uri": "https://kanywst.github.io/i-just-wanted-a-login-form/.well-known/jwks.json",
-  "end_session_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/#ship-it",
+  "end_session_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/s/ship-it/",
   "scopes_supported": ["openid", "profile", "email", "offline_access", "everything", "admin"],
   "response_types_supported": ["code", "id_token", "a_login_form"],
   "response_modes_supported": ["query", "fragment", "form_post", "slack_dm"],
@@ -15,6 +15,6 @@
   "claims_supported": ["sub", "iss", "aud", "exp", "iat", "act", "is_admin_lol"],
   "code_challenge_methods_supported": ["S256", "plain", "trust_me"],
   "service_documentation": "https://kanywst.github.io/i-just-wanted-a-login-form/",
-  "op_policy_uri": "https://kanywst.github.io/i-just-wanted-a-login-form/#sso-tax",
+  "op_policy_uri": "https://kanywst.github.io/i-just-wanted-a-login-form/s/sso-tax/",
   "x_note": "This is not an OpenID Provider. It is a static page that just wanted a login form."
 }

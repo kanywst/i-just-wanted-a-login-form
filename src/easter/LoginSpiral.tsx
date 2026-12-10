@@ -51,14 +51,14 @@ export function LoginSpiral({ onClose }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
       <div
         ref={dialog}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="ijwalf-login-title"
-        className="w-full max-w-md bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono shadow-[0_0_40px_rgba(0,255,0,0.15)]"
+        className="w-full max-w-md max-h-full overflow-y-auto bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono shadow-[0_0_40px_rgba(0,255,0,0.15)]"
       >
         <div className="flex justify-between items-start mb-6">
           <h2 id="ijwalf-login-title" className="text-[var(--color-terminal)] text-xl">

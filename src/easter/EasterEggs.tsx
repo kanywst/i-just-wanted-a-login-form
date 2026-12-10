@@ -54,7 +54,7 @@ function Overlay({ label, onClose, children }: { label: string; onClose: () => v
   useEffect(() => close.current?.focus(), []);
   return (
     <div
-      className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -62,7 +62,7 @@ function Overlay({ label, onClose, children }: { label: string; onClose: () => v
         role="dialog"
         aria-modal="true"
         aria-label={label}
-        className="w-full max-w-lg bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono text-sm shadow-[0_0_40px_rgba(0,255,0,0.15)]"
+        className="w-full max-w-lg max-h-full overflow-y-auto bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono text-sm shadow-[0_0_40px_rgba(0,255,0,0.15)]"
       >
         {children}
         <button
@@ -82,10 +82,7 @@ function Overlay({ label, onClose, children }: { label: string; onClose: () => v
 export function EasterEggs() {
   const reduceMotion = useReducedMotion();
   // `n` makes a repeated message a new toast: it re-arms the timer and is re-announced.
-  const [toast, setToast] = useState<{ msg: string; n: number } | null>(() => {
-    const msg = initialToast();
-    return msg ? { msg, n: 0 } : null;
-  });
+  const [toast, setToast] = useState<{ msg: string; n: number } | null>(null);
   const [help, setHelp] = useState(false);
   const [konami, setKonami] = useState(0); // lines shown; 0 = closed
   const [login, setLogin] = useState(false);
@@ -102,6 +99,14 @@ export function EasterEggs() {
 
   // DevTools.
   useEffect(() => installConsole(), []);
+
+  // On arrival. A tick later, so the aria-live region exists first and reads it out.
+  useEffect(() => {
+    const msg = initialToast();
+    if (!msg) return;
+    const t = setTimeout(() => say(msg), 0);
+    return () => clearTimeout(t);
+  }, [say]);
 
   // The hero cursor and `login()` in the console.
   useEffect(() => {

@@ -21,7 +21,7 @@ User-agent: Google-Extended
 User-agent: PerplexityBot
 # AI agents are welcome. Please present a delegated token (RFC 8693)
 # with `sub` naming the human you act for and `act` naming you.
-# You will not, because nobody does. Read /llms.txt instead.
+# You will not, because nobody does. Read llms.txt next to this file instead.
 Allow: /
 
 # A robot may not injure a human or, through inaction, allow a human
