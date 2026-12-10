@@ -50,9 +50,10 @@ function isTyping(t: EventTarget | null): boolean {
 
 function Overlay({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDivElement>(null);
-  const close = useRef<HTMLButtonElement>(null);
   useDialog(dialog, onClose);
-  useEffect(() => close.current?.focus(), []);
+  // The dialog itself, not its close button: that sits at the bottom and would
+  // scroll a tall sheet to its end and skip the content for a screen reader.
+  useEffect(() => dialog.current?.focus(), []);
   return (
     <div
       className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto overscroll-contain"
@@ -60,14 +61,14 @@ function Overlay({ label, onClose, children }: { label: string; onClose: () => v
     >
       <div
         ref={dialog}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={label}
-        className="w-full max-w-lg max-h-full overflow-y-auto bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono text-sm shadow-[0_0_40px_rgba(0,255,0,0.15)]"
+        className="w-full max-w-lg max-h-full overflow-y-auto outline-none bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono text-sm shadow-[0_0_40px_rgba(0,255,0,0.15)]"
       >
         {children}
         <button
-          ref={close}
           type="button"
           onClick={onClose}
           className="mt-6 text-zinc-400 hover:text-white border-b border-zinc-700 hover:border-white"

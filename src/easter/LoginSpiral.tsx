@@ -58,7 +58,7 @@ export function LoginSpiral({ onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="ijwalf-login-title"
-        className="w-full max-w-md max-h-full overflow-y-auto bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono shadow-[0_0_40px_rgba(0,255,0,0.15)]"
+        className="w-full max-w-md max-h-full overflow-y-auto outline-none bg-zinc-950 border border-[var(--color-terminal)] p-6 font-mono shadow-[0_0_40px_rgba(0,255,0,0.15)]"
       >
         <div className="flex justify-between items-start mb-6">
           <h2 id="ijwalf-login-title" className="text-[var(--color-terminal)] text-xl">
