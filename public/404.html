@@ -31,15 +31,18 @@
         document.getElementById('path').textContent = location.pathname;
         // The base path itself says "login", so match on what comes after it.
         var p = location.pathname.replace(/^\/i-just-wanted-a-login-form/, '');
+        // Whole path segments only, so /lessons is not "sso" and /authors is not "auth".
+        var seg = function (words) {
+          return new RegExp('(^|/)(' + words + ')(/|\\.|$)', 'i');
+        };
         var rules = [
-          [/teapot|coffee|brew/i, '418', "I'm a teapot (RFC 2324). Also not an identity provider. Although at this point, why not."],
-          [/\.env|secret|credential|\.pem|id_rsa/i, '403', 'Our secrets are not in a file on the web server. They are in a Slack DM, like everyone else’s.'],
-          [/wp-login|wp-admin|phpmyadmin|xmlrpc/i, '410', 'This site has no WordPress. It has no login either. You and the scanner have that in common.'],
-          [/logout|signout/i, '200', 'You have been logged out. You were never logged in.'],
-          [/login|signin|sign-in|auth|oauth|sso/i, '501', 'Not Implemented. That is the whole joke. Scroll the story to see why.'],
-          [/\.git|\.svn|backup|dump|\.sql/i, '403', 'Nice try. The backup is called backup-final-FINAL-v2.sql and it is not here either.'],
-        ];
-        for (var i = 0; i < rules.length; i++) {
+          [seg('teapot|coffee|brew'), '418', "I'm a teapot (RFC 2324). Also not an identity provider. Although at this point, why not."],
+          [/(^|\/)\.env|(^|\/)(secrets?|credentials?)(\/|\.|$)|\.pem$|id_rsa/i, '403', 'Our secrets are not in a file on the web server. They are in a Slack DM, like everyone else’s.'],
+          [/wp-login|wp-admin|phpmyadmin|xmlrpc\.php/i, '410', 'This site has no WordPress. It has no login either. You and the scanner have that in common.'],
+          [seg('logout|signout|sign-out'), '200', 'You have been logged out. You were never logged in.'],
+          [seg('login|signin|sign-in|auth|oauth|oauth2|sso|saml'), '501', 'Not Implemented. That is the whole joke. Scroll the story to see why.'],
+          [/(^|\/)\.(git|svn)(\/|$)|(^|\/)(backup|dump)[^/]*$|\.sql$/i, '403', 'Nice try. The backup is called backup-final-FINAL-v2.sql and it is not here either.'],
+        ];        for (var i = 0; i < rules.length; i++) {
           if (rules[i][0].test(p)) {
             document.getElementById('code').textContent = rules[i][1];
             document.getElementById('msg').textContent = rules[i][2];

@@ -119,6 +119,40 @@ describe('EasterEggs', () => {
     expect(link).toHaveFocus();
   });
 
+  it('gives focus back after the login form closes', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <a href="#x">before</a>
+        <EasterEggs />
+      </>,
+    );
+    const link = screen.getByText('before');
+    link.focus();
+    act(() => openLogin());
+    expect(screen.getByLabelText('Username')).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(link).toHaveFocus();
+  });
+
+  it('keeps Tab inside the login form', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <a href="#x">behind</a>
+        <EasterEggs />
+      </>,
+    );
+    act(() => openLogin());
+    const dialog = screen.getByRole('dialog');
+    for (let i = 0; i < 8; i++) {
+      await user.tab();
+      expect(dialog).toContainElement(document.activeElement as HTMLElement);
+    }
+    await user.tab({ shift: true });
+    expect(dialog).toContainElement(document.activeElement as HTMLElement);
+  });
+
   it('keeps a repeated toast up for its full time', () => {
     vi.useFakeTimers();
     render(<EasterEggs />);

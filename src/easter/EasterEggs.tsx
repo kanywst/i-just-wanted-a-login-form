@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'framer-motion';
 import { installConsole } from './console';
 import { LoginSpiral } from './LoginSpiral';
+import { useDialog } from './useDialog';
 import {
   OPEN_LOGIN,
   isAdminHash,
@@ -27,14 +28,10 @@ const konamiLines = [
   '[policy] DENY. Cheat codes are not an authorization model.',
 ];
 
-const files = [
-  'robots.txt',
-  'humans.txt',
-  'llms.txt',
-  '.well-known/security.txt',
-  '.well-known/openid-configuration',
-  'admin/',
-];
+const files = ['robots.txt', 'humans.txt', 'llms.txt', '.well-known/security.txt', 'admin/'];
+// No extension, so GitHub Pages serves it as application/octet-stream and a
+// browser would download it. Offer it the way it is meant to be read.
+const discovery = '.well-known/openid-configuration';
 
 const ADMIN_HASH = 'Access control by URL fragment. Bold. (That is OWASP A01, by the way.)';
 
@@ -51,18 +48,17 @@ function isTyping(t: EventTarget | null): boolean {
 }
 
 function Overlay({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+  const dialog = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
-    close.current?.focus();
-    return () => prev?.focus();
-  }, []);
+  useDialog(dialog, onClose);
+  useEffect(() => close.current?.focus(), []);
   return (
     <div
       className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
+        ref={dialog}
         role="dialog"
         aria-modal="true"
         aria-label={label}
@@ -159,6 +155,14 @@ export function EasterEggs() {
         );
         void root.offsetWidth; // restart the animation
         root.classList.add('egg-roll');
+        document.getElementById('root')?.addEventListener(
+          'animationend',
+          (e) => {
+            root.classList.remove('egg-roll');
+            (e.currentTarget as HTMLElement).style.removeProperty('transform-origin');
+          },
+          { once: true },
+        );
       }
       if (hit.message) say(hit.message);
     };
@@ -268,6 +272,9 @@ export function EasterEggs() {
               </li>
             ))}
           </ul>
+          <p className="mt-2 text-zinc-500">
+            $ curl -s <span className="text-zinc-300">{new URL(discovery, window.location.href).href}</span>
+          </p>
         </Overlay>
       )}
 

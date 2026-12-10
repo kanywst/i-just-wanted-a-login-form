@@ -60,7 +60,14 @@ function sharePages(): Plugin {
 function securityTxtFile(): Plugin {
   return {
     name: 'security-txt',
-    apply: 'build',
+    // Dev server too, so the link in the `?` sheet works under `npm run dev`.
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (!req.url?.split('?')[0].endsWith('/.well-known/security.txt')) return next()
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        res.end(securityTxt(new Date()))
+      })
+    },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: '.well-known/security.txt', source: securityTxt(new Date()) })
     },

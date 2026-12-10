@@ -17,6 +17,12 @@ describe('404.html', () => {
     ['/i-just-wanted-a-login-form/wp-login.php', '410'],
     ['/i-just-wanted-a-login-form/login', '501'],
     ['/i-just-wanted-a-login-form/logout', '200'],
+    ['/i-just-wanted-a-login-form/oauth/authorize', '501'],
+    ['/i-just-wanted-a-login-form/.git/config', '403'],
+    ['/i-just-wanted-a-login-form/backup-final-FINAL-v2.sql', '403'],
+    ['/i-just-wanted-a-login-form/lessons', '404'],
+    ['/i-just-wanted-a-login-form/authors', '404'],
+    ['/i-just-wanted-a-login-form/secretary', '404'],
   ])('%s shows %s', (path, code) => {
     expect(visit(path)).toBe(code);
   });

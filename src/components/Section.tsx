@@ -1,4 +1,5 @@
 import { m, useScroll, useSpring } from 'framer-motion';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 
 const defaultContainer = {
@@ -31,7 +32,8 @@ export function Section({ children, className = '', id }: SectionProps) {
   );
 }
 
-// Progress bar for the overall site
+// Progress bar for the overall site. Portaled to <body> so a transform on
+// #root (the barrel-roll easter egg) cannot turn `fixed` into scrolling.
 export function ProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -40,10 +42,11 @@ export function ProgressBar() {
     restDelta: 0.001
   });
 
-  return (
+  return createPortal(
     <m.div
       style={{ scaleX }}
       className="fixed top-0 left-0 right-0 h-1 bg-(--color-terminal) origin-left z-50 mix-blend-difference"
-    />
+    />,
+    document.body,
   );
 }

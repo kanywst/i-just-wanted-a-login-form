@@ -26,5 +26,6 @@ Allow: /
 
 # A robot may not injure a human or, through inaction, allow a human
 # to implement OAuth from scratch.
+User-agent: *
 Disallow: /harming/humans/
 Disallow: /rolling-your-own-crypto/

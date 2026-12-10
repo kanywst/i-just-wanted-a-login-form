@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useDialog } from './useDialog';
 
 // The login form the whole site is about. You finally get one.
 
@@ -30,31 +31,13 @@ export function LoginSpiral({ onClose }: Props) {
   const [step, setStep] = useState<Step>('form');
   const [round, setRound] = useState(1);
   const dialog = useRef<HTMLDivElement>(null);
+  // Before the focus effect below, so it saves the focus from before the form opened.
+  useDialog(dialog, () => onClose(true));
 
   useEffect(() => {
     const d = dialog.current;
     (d?.querySelector<HTMLElement>('input, button:not([data-close])') ?? d)?.focus();
   }, [step]);
-
-  // Escape closes it wherever focus is (the push step has nothing to focus).
-  // Focus goes back to where it was when the form opened.
-  // `onClose` is a fresh function each render, so read it through a ref:
-  // re-running this effect would hand focus back mid-form.
-  const close = useRef(onClose);
-  useEffect(() => {
-    close.current = onClose;
-  });
-  useEffect(() => {
-    const prev = document.activeElement as HTMLElement | null;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close.current(true);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      prev?.focus();
-    };
-  }, []);
 
   useEffect(() => {
     if (step !== 'push') return;
