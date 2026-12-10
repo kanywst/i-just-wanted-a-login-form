@@ -76,10 +76,6 @@
   to { transform: rotate(360deg); }
 }
 
-.hero-cursor {
-  cursor: pointer;
-}
-
 /* Only on paper. */
 @media print {
   body::before,

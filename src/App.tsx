@@ -61,8 +61,7 @@ function App() {
             style={{ fontSize: 'clamp(2rem, 6vw, 6rem)', lineHeight: 1.1, fontFamily: 'var(--font-mono)' }}
           >
             I just wanted a login form.
-            {/* Click it. You finally get one. Keyboard users can type `login`. */}
-            <span className="cursor-blink hero-cursor" aria-hidden="true" onClick={openLogin}>▊</span>
+            <span className="cursor-blink" aria-hidden="true">▊</span>
           </m.h1>
           <m.p
             initial={{ opacity: 0 }}
@@ -357,6 +356,14 @@ function App() {
           Made with frustration by a security developer. <br/>
           Please don't ask me about Auth.
         </p>
+        {/* The payoff, after the whole story: you finally get one. */}
+        <button
+          type="button"
+          onClick={openLogin}
+          className="mt-10 font-mono text-[var(--color-terminal)] hover:text-white text-sm tracking-widest"
+        >
+          $ login<span className="cursor-blink" aria-hidden="true">▊</span>
+        </button>
         <p className="mt-4 text-xs text-zinc-400 tracking-widest hidden md:block">
           Engineers: press <kbd className="text-zinc-400 border border-zinc-700 px-1">?</kbd>
         </p>

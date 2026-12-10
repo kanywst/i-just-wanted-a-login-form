@@ -42,7 +42,8 @@
           [seg('logout|signout|sign-out'), '200', 'You have been logged out. You were never logged in.'],
           [seg('login|signin|sign-in|auth|oauth|oauth2|sso|saml'), '501', 'Not Implemented. That is the whole joke. Scroll the story to see why.'],
           [/(^|\/)\.(git|svn)(\/|$)|(^|\/)(backup|dump)[^/]*$|\.sql$/i, '403', 'Nice try. The backup is called backup-final-FINAL-v2.sql and it is not here either.'],
-        ];        for (var i = 0; i < rules.length; i++) {
+        ];
+        for (var i = 0; i < rules.length; i++) {
           if (rules[i][0].test(p)) {
             document.getElementById('code').textContent = rules[i][1];
             document.getElementById('msg').textContent = rules[i][2];

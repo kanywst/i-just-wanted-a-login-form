@@ -108,7 +108,7 @@ export function isAdminHash(hash: string): boolean {
   return /^#\/?(admin|root|superuser|sudo|dashboard\/admin)\/?$/i.test(hash);
 }
 
-// Lets the console helpers and the hero cursor reach the React side.
+// Lets the console helpers and the footer button reach the React side.
 export const OPEN_LOGIN = 'ijwalf:open-login';
 
 export function openLogin(): void {

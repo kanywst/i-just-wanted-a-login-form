@@ -111,7 +111,7 @@ export function EasterEggs() {
     return () => clearTimeout(t);
   }, [say]);
 
-  // The hero cursor and `login()` in the console.
+  // The `$ login` button in the footer and `login()` in the console.
   useEffect(() => {
     const open = () => setLogin(true);
     window.addEventListener(OPEN_LOGIN, open);
@@ -295,13 +295,13 @@ export function EasterEggs() {
 
       {konami > 0 && (
         <Overlay label="Privilege escalation" onClose={() => setKonami(0)}>
-          <pre className="whitespace-pre-wrap text-[var(--color-terminal)] leading-relaxed" role="log">
+          <div className="whitespace-pre-wrap font-mono text-[var(--color-terminal)] leading-relaxed" role="log">
             {konamiLines.slice(0, konami).map((l, i) => (
               <div key={l} className={i === konamiLines.length - 1 ? 'text-[var(--color-error)] font-bold' : undefined}>
                 {l}
               </div>
             ))}
-          </pre>
+          </div>
         </Overlay>
       )}
 
