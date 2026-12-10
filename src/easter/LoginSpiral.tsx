@@ -16,6 +16,8 @@ const scopes = [
   'Delegate all of the above to an AI agent you have never heard of',
 ];
 
+const LEAD = 'ijwalf-step-lead';
+
 type Step = 'form' | 'idp' | 'otp' | 'push' | 'consent' | 'expired';
 
 interface Props {
@@ -36,7 +38,11 @@ export function LoginSpiral({ onClose }: Props) {
 
   useEffect(() => {
     const d = dialog.current;
-    (d?.querySelector<HTMLElement>('input, button:not([data-close])') ?? d)?.focus();
+    const first = d?.querySelector<HTMLElement>('input, button:not([data-close])');
+    // Focus skips the step's instructions, so have the control carry them:
+    // a screen reader reads its description when it lands there.
+    if (first && d?.querySelector(`#${LEAD}`)) first.setAttribute('aria-describedby', LEAD);
+    (first ?? d)?.focus();
   }, [step]);
 
   const submit = (next: Step) => (e: FormEvent) => {
@@ -45,7 +51,7 @@ export function LoginSpiral({ onClose }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto overscroll-contain">
       <div
         ref={dialog}
         tabIndex={-1}
@@ -86,7 +92,7 @@ export function LoginSpiral({ onClose }: Props) {
 
         {step === 'idp' && (
           <div className="space-y-3">
-            <p className="text-sm text-zinc-400">Your organization requires single sign-on. Choose your identity provider:</p>
+            <p id={LEAD} className="text-sm text-zinc-400">Your organization requires single sign-on. Choose your identity provider:</p>
             <ul className="grid grid-cols-2 gap-2">
               {idps.map((name) => (
                 <li key={name}>
@@ -105,7 +111,7 @@ export function LoginSpiral({ onClose }: Props) {
 
         {step === 'otp' && (
           <form onSubmit={submit('push')} className="space-y-4">
-            <p className="text-sm text-zinc-400">We sent a 6-digit code to your email. Your email requires SSO. Your SSO requires this code.</p>
+            <p id={LEAD} className="text-sm text-zinc-400">We sent a 6-digit code to your email. Your email requires SSO. Your SSO requires this code.</p>
             <label className="block text-sm text-zinc-400">
               Code
               <input className={field} inputMode="numeric" autoComplete="one-time-code" name="ijwalf-otp" />
@@ -116,7 +122,7 @@ export function LoginSpiral({ onClose }: Props) {
 
         {step === 'push' && (
           <div className="space-y-4 text-sm text-zinc-400">
-            <p>Approve the sign-in request on your phone.</p>
+            <p id={LEAD}>Approve the sign-in request on your phone.</p>
             <p className="text-[var(--color-warning)]">Waiting for approval…</p>
             <p className="text-xs text-zinc-400">Did not get it? We sent three more, just in case.</p>
             <button type="button" className={primary} onClick={() => setStep('consent')}>
@@ -127,7 +133,7 @@ export function LoginSpiral({ onClose }: Props) {
 
         {step === 'consent' && (
           <form onSubmit={submit('expired')} className="space-y-4">
-            <p className="text-sm text-zinc-400">
+            <p id={LEAD} className="text-sm text-zinc-400">
               <span className="text-white font-bold">I Just Wanted a Login Form</span> would like to:
             </p>
             <ul className="text-sm text-zinc-300 space-y-1 list-disc pl-5">
@@ -142,7 +148,7 @@ export function LoginSpiral({ onClose }: Props) {
 
         {step === 'expired' && (
           <div className="space-y-4">
-            <p className="text-sm text-zinc-400">
+            <p id={LEAD} className="text-sm text-zinc-400">
               Your session expired while you were logging in. Please log in again.
             </p>
             <p className="text-xs text-zinc-400">Attempt {round}. Average time to log in: still running.</p>

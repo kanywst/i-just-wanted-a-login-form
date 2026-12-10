@@ -28,7 +28,8 @@ export interface Secret {
 }
 
 export const secrets: Secret[] = [
-  { word: 'login', hint: 'the thing you wanted', action: 'login' },
+  // Left off the `?` sheet: the form is the payoff at the end of the story.
+  { word: 'login', action: 'login' },
   {
     word: 'askew',
     hint: 'how your permissions model looks',

@@ -55,7 +55,7 @@ function Overlay({ label, onClose, children }: { label: string; onClose: () => v
   useEffect(() => close.current?.focus(), []);
   return (
     <div
-      className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4 overflow-y-auto overscroll-contain"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div

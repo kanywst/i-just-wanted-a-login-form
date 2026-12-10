@@ -70,7 +70,9 @@ describe('EasterEggs', () => {
     await user.click(screen.getByRole('button', { name: 'Okta' }));
     await user.type(screen.getByLabelText('Code'), '123456');
     await user.click(screen.getByRole('button', { name: 'Verify' }));
-    expect(screen.getByText(/Approve the sign-in request/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'I approved all four' })).toHaveAccessibleDescription(
+      'Approve the sign-in request on your phone.',
+    );
     await user.click(screen.getByRole('button', { name: 'I approved all four' }));
     await user.click(screen.getByRole('button', { name: 'Allow' }));
     expect(screen.getByText(/expired while you were logging in/)).toBeInTheDocument();
