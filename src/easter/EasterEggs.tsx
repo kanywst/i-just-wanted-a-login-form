@@ -16,7 +16,8 @@ import {
 } from './secrets';
 
 const IDLE_MS = 10 * 60 * 1000;
-const TOAST_MS = 6000;
+// Long enough to read: 6s, plus 60ms a character past 100.
+const toastMs = (msg: string) => 6000 + Math.max(0, msg.length - 100) * 60;
 const HIDDEN_TITLE = 'Session expired. Log in again?';
 
 const konamiLines = [
@@ -69,7 +70,7 @@ function Overlay({ label, onClose, children }: { label: string; onClose: () => v
           ref={close}
           type="button"
           onClick={onClose}
-          className="mt-6 text-zinc-500 hover:text-white border-b border-zinc-700 hover:border-white"
+          className="mt-6 text-zinc-400 hover:text-white border-b border-zinc-700 hover:border-white"
         >
           close (esc)
         </button>
@@ -84,6 +85,8 @@ export function EasterEggs() {
   // `n` makes a repeated message a new toast: it re-arms the timer and is re-announced.
   const [toast, setToast] = useState<{ msg: string; n: number } | null>(null);
   const [help, setHelp] = useState(false);
+  // Hovering or focusing the toast holds it, so nobody has to read at our pace.
+  const [paused, setPaused] = useState(false);
   const [konami, setKonami] = useState(0); // lines shown; 0 = closed
   const [login, setLogin] = useState(false);
   const buffer = useRef('');
@@ -92,10 +95,10 @@ export function EasterEggs() {
   const say = useCallback((msg: string) => setToast((t) => ({ msg, n: (t?.n ?? 0) + 1 })), []);
 
   useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), TOAST_MS);
+    if (!toast || paused) return;
+    const t = setTimeout(() => setToast(null), toastMs(toast.msg));
     return () => clearTimeout(t);
-  }, [toast]);
+  }, [toast, paused]);
 
   // DevTools.
   useEffect(() => installConsole(), []);
@@ -240,7 +243,14 @@ export function EasterEggs() {
     <>
       <div aria-live="polite" className="fixed bottom-4 left-4 right-4 md:right-auto z-[70] pointer-events-none">
         {toast && (
-          <div key={toast.n} className="pointer-events-auto max-w-md bg-black border border-[var(--color-terminal)] text-[var(--color-terminal)] font-mono text-sm px-4 py-3 shadow-[0_0_24px_rgba(0,255,0,0.2)]">
+          <div
+            key={toast.n}
+            tabIndex={0}
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+            className="pointer-events-auto max-w-md bg-black border border-[var(--color-terminal)] text-[var(--color-terminal)] font-mono text-sm px-4 py-3 shadow-[0_0_24px_rgba(0,255,0,0.2)]">
             <span className="text-zinc-500">$ </span>
             {toast.msg}
           </div>
@@ -266,7 +276,7 @@ export function EasterEggs() {
             <dt className="text-white">F12</dt>
             <dd>talk to us</dd>
           </dl>
-          <p className="mt-4 text-zinc-500">Not all of them are listed. That is also how permissions work.</p>
+          <p className="mt-4 text-zinc-400">Not all of them are listed. That is also how permissions work.</p>
           <h3 className="text-[var(--color-terminal)] mt-6 mb-2">Files nobody reads</h3>
           <ul className="flex flex-wrap gap-x-4 gap-y-1">
             {files.map((f) => (
@@ -277,7 +287,7 @@ export function EasterEggs() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-zinc-500">
+          <p className="mt-2 text-zinc-400">
             $ curl -s <span className="text-zinc-300">{new URL(discovery, window.location.href).href}</span>
           </p>
         </Overlay>

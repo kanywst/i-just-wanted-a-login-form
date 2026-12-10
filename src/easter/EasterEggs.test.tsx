@@ -71,7 +71,7 @@ describe('EasterEggs', () => {
     await user.type(screen.getByLabelText('Code'), '123456');
     await user.click(screen.getByRole('button', { name: 'Verify' }));
     expect(screen.getByText(/Approve the sign-in request/)).toBeInTheDocument();
-    act(() => vi.advanceTimersByTime(3000));
+    await user.click(screen.getByRole('button', { name: 'I approved all four' }));
     await user.click(screen.getByRole('button', { name: 'Allow' }));
     expect(screen.getByText(/expired while you were logging in/)).toBeInTheDocument();
 
@@ -161,6 +161,19 @@ describe('EasterEggs', () => {
     type('sudo');
     act(() => vi.advanceTimersByTime(5000));
     expect(screen.getByText(/sudoers/)).toBeInTheDocument();
+  });
+
+  it('holds a toast while the pointer is on it', () => {
+    vi.useFakeTimers();
+    render(<EasterEggs />);
+    type('sudo');
+    const toast = screen.getByText(/sudoers/);
+    fireEvent.mouseEnter(toast);
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(screen.getByText(/sudoers/)).toBeInTheDocument();
+    fireEvent.mouseLeave(toast);
+    act(() => vi.advanceTimersByTime(7000));
+    expect(screen.queryByText(/sudoers/)).not.toBeInTheDocument();
   });
 
   it('calls out an admin fragment', async () => {

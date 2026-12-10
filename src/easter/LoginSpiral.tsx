@@ -39,12 +39,6 @@ export function LoginSpiral({ onClose }: Props) {
     (d?.querySelector<HTMLElement>('input, button:not([data-close])') ?? d)?.focus();
   }, [step]);
 
-  useEffect(() => {
-    if (step !== 'push') return;
-    const t = setTimeout(() => setStep('consent'), 2500);
-    return () => clearTimeout(t);
-  }, [step]);
-
   const submit = (next: Step) => (e: FormEvent) => {
     e.preventDefault();
     setStep(next);
@@ -68,7 +62,7 @@ export function LoginSpiral({ onClose }: Props) {
             data-close
             type="button"
             onClick={() => onClose(true)}
-            className="text-zinc-500 hover:text-white text-sm"
+            className="text-zinc-400 hover:text-white text-sm"
             aria-label="Give up"
           >
             give up ✕
@@ -86,14 +80,14 @@ export function LoginSpiral({ onClose }: Props) {
               <input className={field} type="password" autoComplete="off" name="ijwalf-pass" />
             </label>
             <button className={primary}>Log in</button>
-            <p className="text-xs text-zinc-600">Nothing you type leaves this page. Nothing you type is checked, either.</p>
+            <p className="text-xs text-zinc-400">Nothing you type leaves this page. Nothing you type is checked, either.</p>
           </form>
         )}
 
         {step === 'idp' && (
           <div className="space-y-3">
             <p className="text-sm text-zinc-400">Your organization requires single sign-on. Choose your identity provider:</p>
-            <ul className="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto">
+            <ul className="grid grid-cols-2 gap-2">
               {idps.map((name) => (
                 <li key={name}>
                   <button
@@ -121,10 +115,13 @@ export function LoginSpiral({ onClose }: Props) {
         )}
 
         {step === 'push' && (
-          <div className="space-y-4 text-sm text-zinc-400" role="status">
+          <div className="space-y-4 text-sm text-zinc-400">
             <p>Approve the sign-in request on your phone.</p>
             <p className="text-[var(--color-warning)]">Waiting for approval…</p>
-            <p className="text-xs text-zinc-600">Did not get it? We sent three more, just in case.</p>
+            <p className="text-xs text-zinc-400">Did not get it? We sent three more, just in case.</p>
+            <button type="button" className={primary} onClick={() => setStep('consent')}>
+              I approved all four
+            </button>
           </div>
         )}
 
@@ -139,7 +136,7 @@ export function LoginSpiral({ onClose }: Props) {
               ))}
             </ul>
             <button className={primary}>Allow</button>
-            <p className="text-xs text-zinc-600">There is no Deny button. There never really was.</p>
+            <p className="text-xs text-zinc-400">There is no Deny button. There never really was.</p>
           </form>
         )}
 
@@ -148,7 +145,7 @@ export function LoginSpiral({ onClose }: Props) {
             <p className="text-sm text-zinc-400">
               Your session expired while you were logging in. Please log in again.
             </p>
-            <p className="text-xs text-zinc-600">Attempt {round}. Average time to log in: still running.</p>
+            <p className="text-xs text-zinc-400">Attempt {round}. Average time to log in: still running.</p>
             <button
               type="button"
               className={primary}
