@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { SITE_URL, shareCards, type ShareCard } from './src/share.ts'
+import { securityTxt } from './src/securityTxt.ts'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -56,8 +57,18 @@ function sharePages(): Plugin {
   }
 }
 
+function securityTxtFile(): Plugin {
+  return {
+    name: 'security-txt',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '.well-known/security.txt', source: securityTxt(new Date()) })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), sharePages()],
+  plugins: [react(), tailwindcss(), sharePages(), securityTxtFile()],
   base: '/i-just-wanted-a-login-form/',
   test: {
     environment: 'jsdom',

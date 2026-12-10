@@ -1,0 +1,16 @@
+/* TEAM */
+  Author: kt
+  Role: security developer, reluctant identity expert
+  GitHub: https://github.com/kanywst
+
+/* THANKS */
+  Everyone who ever said "can you just add SSO?"
+  Eran Hammer, for walking away so we didn't have to.
+  The person who wrote `return true // Deal with it later`. We have all been you.
+
+/* SITE */
+  Language: English
+  Standards: HTML, CSS, OAuth 2.0, OIDC, SAML 2.0, SCIM, RFC 8693, and regret
+  Components: React, Vite, TypeScript, Tailwind CSS, framer-motion
+  Identity providers: 14
+  Login forms: 0

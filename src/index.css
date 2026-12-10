@@ -52,3 +52,50 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Easter eggs. */
+::selection {
+  background: var(--color-terminal);
+  color: #000;
+}
+
+/* Typed `askew`. Per section, not #root: a transformed ancestor would turn
+   the fixed progress bar into a scrolling one and push the footer off-screen. */
+.egg-askew #root > :is(section, footer) {
+  transform: rotate(1deg);
+}
+
+/* Typed `do a barrel roll`. The JS skips it under reduced motion and sets
+   transform-origin to the middle of the viewport, so what you see spins in place. */
+.egg-roll #root {
+  animation: egg-roll 1s ease-in-out;
+}
+
+@keyframes egg-roll {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero-cursor {
+  cursor: pointer;
+}
+
+/* Only on paper. */
+@media print {
+  body::before,
+  body::after {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10pt;
+    text-align: center;
+    padding: 1em;
+  }
+
+  body::before {
+    content: "CLASSIFICATION: PUBLIC. Store this printout with the same care as your client_secret.";
+  }
+
+  body::after {
+    content: "You printed a website about authentication. Your auditor will be thrilled.";
+  }
+}

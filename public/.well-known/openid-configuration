@@ -1,0 +1,20 @@
+{
+  "issuer": "https://kanywst.github.io/i-just-wanted-a-login-form/",
+  "authorization_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/admin/",
+  "token_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/404",
+  "userinfo_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/humans.txt",
+  "jwks_uri": "https://kanywst.github.io/i-just-wanted-a-login-form/.well-known/jwks.json",
+  "end_session_endpoint": "https://kanywst.github.io/i-just-wanted-a-login-form/#ship-it",
+  "scopes_supported": ["openid", "profile", "email", "offline_access", "everything", "admin"],
+  "response_types_supported": ["code", "id_token", "a_login_form"],
+  "response_modes_supported": ["query", "fragment", "form_post", "slack_dm"],
+  "grant_types_supported": ["authorization_code", "refresh_token", "client_credentials", "asking_nicely"],
+  "subject_types_supported": ["public", "pairwise", "confused"],
+  "id_token_signing_alg_values_supported": ["RS256", "ES256", "none"],
+  "token_endpoint_auth_methods_supported": ["client_secret_basic", "private_key_jwt", "client_secret_in_the_frontend_bundle"],
+  "claims_supported": ["sub", "iss", "aud", "exp", "iat", "act", "is_admin_lol"],
+  "code_challenge_methods_supported": ["S256", "plain", "trust_me"],
+  "service_documentation": "https://kanywst.github.io/i-just-wanted-a-login-form/",
+  "op_policy_uri": "https://kanywst.github.io/i-just-wanted-a-login-form/#sso-tax",
+  "x_note": "This is not an OpenID Provider. It is a static page that just wanted a login form."
+}

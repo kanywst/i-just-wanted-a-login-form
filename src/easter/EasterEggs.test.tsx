@@ -1,0 +1,145 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { EasterEggs } from './EasterEggs';
+import { KONAMI, openLogin } from './secrets';
+
+const press = (keys: readonly string[]) => keys.forEach((key) => fireEvent.keyDown(window, { key }));
+const type = (s: string) => press([...s]);
+
+afterEach(() => {
+  window.location.hash = '';
+  document.documentElement.className = '';
+  vi.useRealTimers();
+});
+
+describe('EasterEggs', () => {
+  it('shows a toast for a typed word', () => {
+    render(<EasterEggs />);
+    type('sudo');
+    expect(screen.getByText(/not in the sudoers file/)).toBeInTheDocument();
+  });
+
+  it('ignores words typed into a text field', () => {
+    render(
+      <>
+        <input aria-label="search" />
+        <EasterEggs />
+      </>,
+    );
+    const input = screen.getByLabelText('search');
+    [...'sudo'].forEach((key) => fireEvent.keyDown(input, { key }));
+    expect(screen.queryByText(/sudoers/)).not.toBeInTheDocument();
+  });
+
+  it('opens the shortcut sheet on ? and closes it on Escape', () => {
+    render(<EasterEggs />);
+    press(['?']);
+    expect(screen.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '/.well-known/security.txt' })).toHaveAttribute('href', '.well-known/security.txt');
+    press(['Escape']);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('escalates and then denies on the Konami code', () => {
+    vi.useFakeTimers();
+    render(<EasterEggs />);
+    press(KONAMI);
+    expect(screen.getByRole('dialog', { name: 'Privilege escalation' })).toBeInTheDocument();
+    // One line at a time: each tick renders, which schedules the next.
+    for (let i = 0; i < 10; i++) act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByText(/Cheat codes are not an authorization model/)).toBeInTheDocument();
+  });
+
+  it('toggles askew on the root element', () => {
+    render(<EasterEggs />);
+    type('askew');
+    expect(document.documentElement).toHaveClass('egg-askew');
+    type('askew');
+    expect(document.documentElement).not.toHaveClass('egg-askew');
+  });
+
+  it('runs the login spiral all the way to an expired session', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<EasterEggs />);
+    act(() => openLogin());
+
+    await user.type(screen.getByLabelText('Username'), 'kt');
+    await user.click(screen.getByRole('button', { name: 'Log in' }));
+    await user.click(screen.getByRole('button', { name: 'Okta' }));
+    await user.type(screen.getByLabelText('Code'), '123456');
+    await user.click(screen.getByRole('button', { name: 'Verify' }));
+    expect(screen.getByText(/Approve the sign-in request/)).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(3000));
+    await user.click(screen.getByRole('button', { name: 'Allow' }));
+    expect(screen.getByText(/expired while you were logging in/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Log in again' }));
+    expect(screen.getByLabelText('Username')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Give up' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByText(/never find the give-up button/)).toBeInTheDocument();
+  });
+
+  it('expires the session in the tab title while the tab is hidden', () => {
+    document.title = 'I Just Wanted a Login Form';
+    render(<EasterEggs />);
+    const setHidden = (hidden: boolean) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+      fireEvent(document, new Event('visibilitychange'));
+    };
+    setHidden(true);
+    expect(document.title).toMatch(/Session expired/);
+    setHidden(false);
+    expect(document.title).toBe('I Just Wanted a Login Form');
+  });
+
+  it('closes the login form on Escape even when focus is on the page', () => {
+    render(<EasterEggs />);
+    act(() => openLogin());
+    act(() => (document.activeElement as HTMLElement | null)?.blur());
+    press(['Escape']);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('gives focus back after the shortcut sheet closes', () => {
+    render(
+      <>
+        <a href="#x">before</a>
+        <EasterEggs />
+      </>,
+    );
+    const link = screen.getByText('before');
+    link.focus();
+    press(['?']);
+    expect(link).not.toHaveFocus();
+    press(['Escape']);
+    expect(link).toHaveFocus();
+  });
+
+  it('keeps a repeated toast up for its full time', () => {
+    vi.useFakeTimers();
+    render(<EasterEggs />);
+    type('sudo');
+    act(() => vi.advanceTimersByTime(5000));
+    type('sudo');
+    act(() => vi.advanceTimersByTime(5000));
+    expect(screen.getByText(/sudoers/)).toBeInTheDocument();
+  });
+
+  it('calls out an admin fragment', () => {
+    window.location.hash = '#admin';
+    render(<EasterEggs />);
+    expect(screen.getByText(/Access control by URL fragment/)).toBeInTheDocument();
+  });
+
+  it('reacts to going offline', () => {
+    render(<EasterEggs />);
+    act(() => {
+      window.dispatchEvent(new Event('offline'));
+    });
+    expect(screen.getByText(/Your IdP is down/)).toBeInTheDocument();
+  });
+});

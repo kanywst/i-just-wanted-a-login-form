@@ -1,4 +1,21 @@
 <!DOCTYPE html>
+<!--
+
+    If you're reading the source, you're the kind of person this site is about.
+
+    $ curl -s https://kanywst.github.io/i-just-wanted-a-login-form/ | grep -c '<[f]orm'
+    0
+
+    Things in here for people like you:
+      - open DevTools and type help()
+      - press ? on the page
+      - robots.txt  humans.txt  llms.txt  (next to this page, not the host root)
+      - .well-known/security.txt  .well-known/openid-configuration
+      - admin/ (you won't, right?)
+
+    We are not hiring. We are just tired.
+
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,6 +23,7 @@
     <title>I Just Wanted a Login Form</title>
     <meta name="description" content="A short story about modern authentication and authorization, told in scroll." />
     <meta name="theme-color" content="#000000" />
+    <meta name="generator" content="frustration, 14 identity providers, and one TODO" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="apple-touch-icon" href="favicon.png" />
     <link rel="canonical" href="https://kanywst.github.io/i-just-wanted-a-login-form/" />
@@ -28,6 +46,12 @@
     <meta name="twitter:image" content="https://kanywst.github.io/i-just-wanted-a-login-form/og.png" />
   </head>
   <body>
+    <noscript>
+      <p style="font-family:monospace;color:#00ff00;padding:2rem">
+        This page needs JavaScript. Also cookies. Also third-party cookies, a popup
+        exception, and a browser your IT department has approved. You just wanted to read it.
+      </p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
